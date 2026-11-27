@@ -1,0 +1,3 @@
+/home/chetak/Desktop/projects/ray-tracer/build/Release/CMakeFiles/MyProject.dir
+/home/chetak/Desktop/projects/ray-tracer/build/Release/CMakeFiles/edit_cache.dir
+/home/chetak/Desktop/projects/ray-tracer/build/Release/CMakeFiles/rebuild_cache.dir

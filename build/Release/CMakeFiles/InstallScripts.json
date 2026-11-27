@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/chetak/Desktop/projects/ray-tracer/build/Release/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
