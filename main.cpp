@@ -1,23 +1,12 @@
-#include <iostream>
+#include "constants.h"
+#include "hittable.h"
+#include "hittable_list.h"
+#include "sphere.h"
 
-#include "color.h"
-#include "ray.h"
-#include "vec3.h"
-
-bool hit_sphere(const ray& r, const point3& sphere_center, double radius) {
-    vec3 oc = sphere_center - r.origin();
-    auto a = dot(r.direction(), r.direction());
-    auto b = dot((-2 * r.direction()), oc);
-    auto c = dot(oc, oc) - radius * radius;
-    auto discriminant = b * b - 4 * a * c;
-    return (discriminant >= 0);
-}
-color3 ray_color(const ray& r) {
-    point3 sphere_center = point3{0, 0, -1};
-
-    bool hit_sph = hit_sphere(r, sphere_center, 0.5);
-    if (hit_sph) {
-        return color3{1, 0, 0};
+color3 ray_color(const ray& r, const hittable& world) {
+    hit_record rec;
+    if (world.hit(r, interval(0, infinity), rec)) {
+        return 0.5 * (rec.normal + color3(1, 1, 1));
     }
     vec3 unit_direction = unit_vector(r.direction());
     auto a = 0.5 * (unit_direction.y() + 1.0);
@@ -32,6 +21,11 @@ int main() {
     int image_height = image_width / aspect_ratio;
     image_height = (image_height < 1) ? 1 : image_height;
 
+    // World
+    hittable_list world;
+    world.add(make_shared<sphere>(point3(0, 0, -1), 0.5));
+    world.add(make_shared<sphere>(point3(0, -100.5, -1), 100));
+    // Camera
     auto focal_length = 1.0;
 
     auto viewport_height = 2.0;
@@ -66,7 +60,7 @@ int main() {
 
             ray r{camera_center, ray_direction};
 
-            color3 pixel_color = ray_color(r);
+            color3 pixel_color = ray_color(r, world);
             std::cerr << "pixel00_loc: " << pixel00_loc << '\n';
             std::cerr << "pixel_delta_u: " << pixel_delta_u << '\n';
             std::cerr << "pixel_delta_v: " << pixel_delta_v << '\n';
