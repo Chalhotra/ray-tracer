@@ -1,0 +1,17 @@
+# CMake build output and local presets
+/build/
+/cmake-build-*/
+/CMakeCache.txt
+/CMakeFiles/
+/CMakeUserPresets.json
+/cmake_install.cmake
+/compile_commands.json
+/MyProject
+
+# Local renders
+/*.ppm
+/gradient.jpg
+/sphere.jpg
+
+# macOS metadata
+.DS_Store
