@@ -12,6 +12,8 @@
 /*.ppm
 /gradient.jpg
 /sphere.jpg
+/jpg_output/
+/ppm_output/
 
 # macOS metadata
 .DS_Store
