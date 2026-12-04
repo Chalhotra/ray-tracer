@@ -5,7 +5,7 @@
 #include <iostream>
 #include <limits>
 #include <memory>
-
+#include <random>
 // C++ Std Usings
 
 using std::make_shared;
@@ -22,11 +22,19 @@ inline double degrees_to_radians(double degrees) {
     return degrees * pi / 180.0;
 }
 
+inline double random_double() {
+    static std::uniform_real_distribution<double> distribution(0.0, 1.0);
+    static std::mt19937 generator;
+    return distribution(generator);
+}
+
+inline double random_double(const double min, const double max) {
+    return min + random_double() * (max - min);
+}
 // Common Headers
 
-#include "color.h"
 #include "interval.h"
+#include "color.h"
 #include "ray.h"
 #include "vec3.h"
-
 #endif

@@ -19,6 +19,12 @@ class interval {
     bool surrounds(double x) const { return x > min && x < max; }
 
     static const interval empty, universe;
+
+    double clamp(double x) const {
+        if (x < min) return min;
+        if (x > max) return max;
+        return x;
+    }
 };
 
 inline const interval interval::empty{};
