@@ -23,6 +23,7 @@ int main() {
     cam.image_aspect_ratio = aspect_ratio;
     cam.image_width = image_width;
     cam.samples_per_pixel = 100;
+    cam.max_recursion_depth = 50;
 
     // World
     hittable_list world;

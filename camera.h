@@ -7,6 +7,7 @@ class camera {
     double image_aspect_ratio = 1.0;
     int image_width = 100;
     int samples_per_pixel = 10;
+    int max_recursion_depth = 10;
 
     void render(const hittable& world) {
         initialize();
@@ -26,7 +27,7 @@ class camera {
 
                 for (int sample = 0; sample < samples_per_pixel; sample++) {
                     ray r = get_ray(j, i);
-                    pixel_color += ray_color(r, world);
+                    pixel_color += ray_color(r, max_recursion_depth, world);
                 }
                 write_color(std::cout, pixel_samples_scale * pixel_color);
             }
@@ -79,10 +80,14 @@ class camera {
 
         pixel_samples_scale = 1.0 / (samples_per_pixel);
     }
-    color3 ray_color(const ray& r, const hittable& world) const {
+    color3 ray_color(const ray& r, int depth, const hittable& world) const {
+        if (depth <= 0) {
+            return color3{0, 0, 0};
+        }
         hit_record rec;
         if (world.hit(r, interval(0, infinity), rec)) {
-            return 0.5 * (rec.normal + color3{1.0, 1.0, 1.0});
+            auto direction = random_on_hemisphere(rec.normal);
+            return 0.5 * ray_color(ray(rec.p, direction), depth - 1, world);
         }
 
         auto y_coord = unit_vector(r.direction()).y();
